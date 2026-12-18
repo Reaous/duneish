@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="dunish"
+run/main_scene="uid://bo5lsht46t8ep"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
