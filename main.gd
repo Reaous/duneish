@@ -1,5 +1,4 @@
 extends Node3D
-@onready var camera_pivot: Node3D = $camera_pivot
 @onready var player: CharacterBody3D = $Player
 
 
@@ -10,4 +9,4 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	camera_pivot.global_position =player.global_position
+	pass

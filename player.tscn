@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dtiw13wmecbt7"]
+
+[ext_resource type="Script" uid="uid://dpm28f0eti6qd" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_i3pqv"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_onrkg"]
+noise = SubResource("FastNoiseLite_i3pqv")
+invert = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4flbx"]
+albedo_color = Color(0.3764706, 0.41960785, 0.4862745, 1)
+metallic = 0.56
+metallic_specular = 0.31
+roughness_texture = SubResource("NoiseTexture2D_onrkg")
+stencil_flags = 2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bn0o6"]
+material = SubResource("StandardMaterial3D_4flbx")
+radius = 0.48632813
+height = 0.97265625
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bn0o6"]
+
+[node name="Player" type="CharacterBody3D" unique_id=257918510]
+transform = Transform3D(-0.973165, 0, 0.23010843, 0, 1, 0, -0.23010843, 0, -0.973165, 0, 0, 0)
+script = ExtResource("1_4flbx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=847056405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("CapsuleMesh_bn0o6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=138548172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_bn0o6")
+
+[node name="camera_pivot" type="Node3D" parent="." unique_id=265330648]
+transform = Transform3D(0.99992526, -0.00019189635, 0.012215493, 0, 0.99987674, 0.015707318, -0.012216999, -0.015706148, 0.999802, 0, -0.062021136, 0)
+
+[node name="player_camera" type="Camera3D" parent="camera_pivot" unique_id=1169988851]
+transform = Transform3D(0.97697496, -0.045769513, 0.2083878, 0.016430737, 0.98995864, 0.14039935, -0.2127213, -0.13374266, 0.9679167, 0.33788547, 1.6134645, 1.5859927)
+fov = 87.979225
+far = 3941.55
