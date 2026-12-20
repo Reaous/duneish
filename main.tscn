@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dxjbumeuc7xso" path="res://dune_background.tscn" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://1frkenisoy0r" path="res://holder.gd" id="3_lquwl"]
 [ext_resource type="PackedScene" uid="uid://bm30m1tcjcf4e" path="res://testspicestatis.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dgxe6cvb3y531" path="res://spice_pickup.tscn" id="6_7mycd"]
 
 [sub_resource type="Environment" id="Environment_bn0o6"]
 background_color = Color(0.8875379, 0.8263574, 0.96189505, 1)
@@ -97,6 +98,18 @@ tracks/0/path = NodePath("CSGBakedMeshInstance3D")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = PackedFloat32Array(0, 1, 2.178095, 1.6492636, 1.634004)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CSGBakedMeshInstance3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-4.4665933, 0.11644447, -22.71735)]
+}
 
 [sub_resource type="Animation" id="Animation_5vw27"]
 resource_name = "holder_clamp"
@@ -108,10 +121,28 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = PackedFloat32Array(0.13333334, 1, 2.178, 1.649, 2, 0.8, 1, 2.178, 1.649, 1)
 
+[sub_resource type="Animation" id="Animation_7mycd"]
+resource_name = "idle"
+length = 1.6666666
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CSGBakedMeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.43333334, 0.8333333, 1.3666667),
+"transitions": PackedFloat32Array(0.25000024, 0.25000024, 0.14865153, 0.14865153),
+"update": 0,
+"values": [Vector3(-4.467, 0.01, -22.717), Vector3(-4.467, 0.5, -22.717), Vector3(-4.467, -0.4, -22.717), Vector3(-4.467, 0.1, -22.717)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_kek77"]
 _data = {
 &"RESET": SubResource("Animation_272bh"),
-&"holder_clamp": SubResource("Animation_5vw27")
+&"holder_clamp": SubResource("Animation_5vw27"),
+&"idle": SubResource("Animation_7mycd")
 }
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1thg2"]
@@ -218,7 +249,10 @@ size = Vector3(13.571451, 9.2113, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1bvp3"]
 material = SubResource("StandardMaterial3D_272bh")
-size = Vector3(1.7929688, 13.349541, 4.887867)
+size = Vector3(1.8123779, 13.349541, 5.998499)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_272bh"]
+size = Vector3(1.8123779, 13.349541, 5.998499)
 
 [node name="Node3D" type="Node3D" unique_id=1323156265]
 script = ExtResource("1_ig7tw")
@@ -277,28 +311,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.517695, -0.026364684, -21.
 shape = SubResource("BoxShape3D_1thg2")
 
 [node name="Label3D" type="Label3D" parent="Holder" unique_id=819625872]
-transform = Transform3D(1.0000001, 0, -5.5924058e-05, 0, 1, 0, 5.5924058e-05, 0, 1.0000001, -5.381009, 1.3560473, -22.834496)
+transform = Transform3D(40, 0, -0.002236962, 0, 40, 0, 0.002236962, 0, 40, -5.381009, 1.3560473, -22.834496)
 visible = false
 pixel_size = 0.0001
 texture_filter = 5
 modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(1, 0.060000002, 0.060000002, 1)
+outline_modulate = Color(1, 1, 1, 1)
 text = "Press enter to drop the spice
 into the statis chamber."
-font_size = 2700
-outline_size = 100
 width = 100.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1109025232]
-transform = Transform3D(-0.8600632, 0.42071006, 0.28860834, -0.14548421, -0.7444439, 0.6516424, 0.4890051, 0.51846534, 0.7014753, 18.527802, 9.732788, 0)
+transform = Transform3D(0.115667775, -0.8450633, 0.5220049, -0.88820165, 0.1472642, 0.43521398, -0.44465548, -0.51398593, -0.73355293, 18.527802, 9.732788, 0)
 light_energy = 0.163
-
-[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1555093045]
-transform = Transform3D(1, 0, 0, 0, -0.78852963, 0.6149967, 0, -0.6149967, -0.78852963, -0.75058174, 2.3503785, 1.0365887)
-light_color = Color(0.078431375, 0.1254902, 0.46666667, 1)
-light_energy = 16.0
-distance_fade_enabled = true
-spot_range = 5.017935
 
 [node name="Environment" type="Node3D" parent="." unique_id=1214070722]
 transform = Transform3D(0.98608553, 0, 0.16623887, 0, 1, 0, -0.16623887, 0, 0.98608553, 4.807294, 2.2920773, 2.882782)
@@ -358,25 +383,25 @@ multimesh = SubResource("MultiMesh_h2yge")
 shape = SubResource("BoxShape3D_7mycd")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Harkonen base" unique_id=1441346323]
-transform = Transform3D(-0.6884402, 0.42435852, 0.5881921, 0.16000377, -0.7021326, 0.69383615, 0.70742416, 0.57177764, 0.4154773, 4.6482196, 3.9490185, -20.547932)
+transform = Transform3D(-0.3541097, -0.82725805, 0.4361772, 0.70591545, -0.54236144, -0.45555186, 0.61342454, 0.14658898, 0.77602965, 4.6482196, -2.707172, -21.053612)
 light_color = Color(0.42745098, 0.92941177, 0.8784314, 1)
 light_energy = 16.0
 light_size = 0.29
 light_bake_mode = 1
 shadow_enabled = true
 distance_fade_enabled = true
-spot_range = 9.012058
+spot_range = 7.722894
 spot_attenuation = 0.13
-spot_angle = 39.28
+spot_angle = 35.189583
 spot_angle_attenuation = 8.876549
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="Harkonen base" unique_id=950708212]
-transform = Transform3D(-0.011239967, 0.7224304, -0.6913523, -0.04531372, 0.6903177, 0.7220861, 0.9989096, 0.039443966, 0.024976863, -7.0546427, 4.159831, -22.41484)
+transform = Transform3D(0.7930287, -0.27314395, -0.5445162, 0.04910938, 0.9196003, -0.38977376, 0.6072016, 0.2823609, 0.7426834, -5.436372, -2.5697641, -19.067593)
 light_color = Color(0.42745098, 0.92941177, 0.8784314, 1)
 light_energy = 13.778
 shadow_enabled = true
-spot_range = 10.854737
-spot_angle = 28.125002
+spot_range = 9.466317
+spot_angle = 40.59548
 
 [node name="Area3D" type="Area3D" parent="Harkonen base" unique_id=1136980361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8371096, -3.1260228, -5.3655996)
@@ -406,11 +431,19 @@ mesh = SubResource("BoxMesh_7jwkm")
 shape = SubResource("BoxShape3D_lquwl")
 
 [node name="roof" type="MeshInstance3D" parent="Harkonen base" unique_id=657659114]
-transform = Transform3D(-0.024111202, 0.9981538, 0.055745855, -0.9989013, -0.026295653, 0.03879025, 0.040184513, -0.054749332, 0.9976912, -1.2708082, 4.1424465, -22.667103)
+transform = Transform3D(-0.024111202, 0.9981538, 0.055745855, -0.9989013, -0.026295653, 0.03879025, 0.040184513, -0.054749332, 0.9976912, -1.2400856, 4.154293, -22.112679)
 mesh = SubResource("BoxMesh_1bvp3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Harkonen base/roof" unique_id=1965059921]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Harkonen base/roof/StaticBody3D" unique_id=818752821]
+shape = SubResource("BoxShape3D_272bh")
 
 [node name="RigidBody3D" parent="." unique_id=46150096 instance=ExtResource("4_1bvp3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8200083, 5.052968, -15.551719)
+
+[node name="Node3D" parent="." unique_id=119645984 instance=ExtResource("6_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1074183, -0.32068622, 7.9146013)
 
 [connection signal="body_entered" from="Holder/holder_area" to="Holder" method="_on_holder_area_body_entered"]
 [connection signal="body_exited" from="Holder/holder_area" to="Holder" method="_on_holder_area_body_exited"]
