@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b5ovf7h0oghso"]
+
+[ext_resource type="Script" uid="uid://xjh600i8esjl" path="res://control.gd" id="1_y26ei"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sgjuf"]
+font_size = 52
+
+[node name="Control" type="Control" unique_id=401310136]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y26ei")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=774920522]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 653.0
+color = Color(0.5457191, 0.104612984, 0.139058, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="ColorRect" unique_id=923652778]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/CenterContainer" unique_id=1157525345]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1538397174]
+layout_mode = 2
+text = "GAME OVER :D"
+label_settings = SubResource("LabelSettings_sgjuf")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=174190816]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1764379716]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 29
+text = "           GET  THE SPICES AGAIN?        "
+
+[connection signal="pressed" from="ColorRect/CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

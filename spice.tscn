@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://oxeytlyjhcto"]
 
 [ext_resource type="Script" uid="uid://bqj3tdnrct1ng" path="res://spice.gd" id="1_u3dt8"]
+[ext_resource type="AudioStream" uid="uid://bw7c0shlqi3pk" path="res://sound/heart_beat.wav" id="2_sreo2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_huy1j"]
 friction = 0.15
@@ -55,3 +56,10 @@ mesh = SubResource("ArrayMesh_272bh")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1640553773]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.0019493103, 0.18526626, 0.860285)
 shape = SubResource("ConvexPolygonShape3D_5vw27")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1355206549]
+stream = ExtResource("2_sreo2")
+attenuation_model = 1
+unit_size = 7.9
+autoplay = true
+max_distance = 9.57

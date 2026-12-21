@@ -258,6 +258,12 @@ size = Vector3(1.8123779, 13.349541, 5.998499)
 [sub_resource type="LabelSettings" id="LabelSettings_272bh"]
 font_size = 60
 
+[sub_resource type="LabelSettings" id="LabelSettings_bn0o6"]
+font_size = 37
+
+[sub_resource type="LabelSettings" id="LabelSettings_5vw27"]
+font_size = 44
+
 [node name="Node3D" type="Node3D" unique_id=1323156265]
 script = ExtResource("1_ig7tw")
 
@@ -265,7 +271,7 @@ script = ExtResource("1_ig7tw")
 transform = Transform3D(0.97922754, 0, -0.20276451, 0, 1, 0, 0.20276451, 0, 0.97922754, -3.1042397, 0.69285583, 0.47270346)
 
 [node name="Node3D11" parent="." unique_id=119645984 instance=ExtResource("6_7mycd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.442955, 0, -28.813595)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.442955, 1.5630674, -28.813595)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2134380074]
 environment = SubResource("Environment_bn0o6")
@@ -329,7 +335,7 @@ into the statis chamber."
 width = 100.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1109025232]
-transform = Transform3D(0.115667775, -0.8450633, 0.5220049, -0.88820165, 0.1472642, 0.43521398, -0.44465548, -0.51398593, -0.73355293, 18.527802, 9.732788, 0)
+transform = Transform3D(0.2500303, 0.949623, 0.1889475, -0.8882018, 0.14726399, 0.4352136, 0.3854629, -0.27664036, 0.8802776, 18.527802, 9.732788, 0)
 light_energy = 0.163
 
 [node name="Environment" type="Node3D" parent="." unique_id=1214070722]
@@ -455,6 +461,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1074183, -0.51728046, 15.76
 [node name="Node3D2" parent="." unique_id=175081515 instance=ExtResource("6_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.249813, -0.8379667, -11.816784)
 
+[node name="Node3D5" parent="." unique_id=1684856777 instance=ExtResource("6_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.393494, 2.4795861, -38.31766)
+
 [node name="Node3D3" parent="." unique_id=910929286 instance=ExtResource("6_7mycd")]
 transform = Transform3D(-0.586506, 0, -0.80994487, 0, 1, 0, 0.80994487, 0, -0.586506, -8.969681, -1.9565344, 25.238178)
 
@@ -465,7 +474,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.69444, -2.122497, 23.7438
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.418335, -1.1848412, 15.829203)
 
 [node name="Node3D7" parent="." unique_id=978189731 instance=ExtResource("6_7mycd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.499626, 1.4426274, -23.633568)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.380066, 1.6119771, -23.633568)
 
 [node name="Node3D9" parent="." unique_id=1414813172 instance=ExtResource("6_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2214775, 0, 0)
@@ -479,6 +488,47 @@ offset_bottom = 137.0
 label_settings = SubResource("LabelSettings_272bh")
 script = ExtResource("7_272bh")
 
+[node name="Button" type="Button" parent="." unique_id=1868185181]
+anchors_preset = -1
+anchor_left = 0.043
+anchor_top = 0.068
+anchor_right = 0.043
+anchor_bottom = 0.068
+offset_left = -40.536003
+offset_top = 94.936
+offset_right = 101.464
+offset_bottom = 157.936
+disabled = true
+text = "Speed power up. "
+
+[node name="Label2" type="Label" parent="." unique_id=334676862]
+visible = false
+offset_left = 364.0
+offset_top = 135.0
+offset_right = 790.0
+offset_bottom = 223.0
+text = "POWER UP UNLOCKED.
+(press q)"
+label_settings = SubResource("LabelSettings_bn0o6")
+
+[node name="Timer" type="Timer" parent="." unique_id=427308434]
+wait_time = 130.0
+one_shot = true
+autostart = true
+
+[node name="timer_label" type="Label" parent="." unique_id=333406791]
+anchors_preset = -1
+anchor_left = 0.86800003
+anchor_right = 0.98700005
+anchor_bottom = 0.113000005
+offset_left = 0.063964844
+offset_top = 11.0
+offset_right = -0.024047852
+offset_bottom = -0.22400665
+label_settings = SubResource("LabelSettings_5vw27")
+
+[connection signal="body_entered" from="Holder/holder_area" to="." method="_on_holder_area_body_entered"]
 [connection signal="body_entered" from="Holder/holder_area" to="Holder" method="_on_holder_area_body_entered"]
 [connection signal="body_exited" from="Holder/holder_area" to="Holder" method="_on_holder_area_body_exited"]
 [connection signal="picked_up" from="Node3D" to="Player" method="_on_node_3d_picked_up"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

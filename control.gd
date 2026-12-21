@@ -12,4 +12,8 @@ func _process(delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
+	Globals.score = 0
+	Globals.player_has_spice = false
+	Globals.speed = 10
+	Globals.player_in_range_holder = false
 	get_tree().change_scene_to_file("res://main.tscn")

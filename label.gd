@@ -9,4 +9,4 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var score_str = str(Globals.score)
-	label.text = score_str + "/ 10"
+	label.text = score_str + " out of 10"

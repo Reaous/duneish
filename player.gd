@@ -4,7 +4,8 @@ extends CharacterBody3D
 @onready var animation_player: AnimationPlayer = $spice/AnimationPlayer
 @onready var player: CharacterBody3D = $"."
 
-const SPEED = 5.0
+
+
 const JUMP_VELOCITY = 4.5
 
 func _ready() -> void:
@@ -12,6 +13,10 @@ func _ready() -> void:
 	animation_player.play("idle")
 
 func _physics_process(delta: float) -> void:
+	var SPEED = Globals.speed
+	
+	var spice = player.get_node("spice")
+	spice.visible = Globals.player_has_spice
 	
 	# Add the gravity.
 	if not is_on_floor():
@@ -37,12 +42,4 @@ func _physics_process(delta: float) -> void:
 func _input(event):
 	if event is InputEventMouseMotion :
 		rotation.y -= event.relative.x / sensitivity
-		print ("mouse works")
 		
-
-
-func _on_node_3d_picked_up() -> void:
-	Globals.player_has_spice = true 
-	var spice = player.get_node("spice")
-	await get_tree().create_timer(1).timeout
-	spice.visible = true
