@@ -18,10 +18,13 @@ func _process(delta: float) -> void:
 	spikematerial.uv1_offset.x += delta*0.1
 	glassmaterial.uv1_offset.x += delta*0.03
 	
-	if Input.is_action_just_pressed("ui_accept"):
+	if Input.is_action_just_pressed("e"):
 		var statis_blcoks = SPICE.instantiate()
 		add_child(statis_blcoks)
 		var rx = randf_range(marker_3d_1.global_position.x,marker_3d_2.global_position.x)
 		var ry = randf_range(marker_3d_1.global_position.y,marker_3d_2.global_position.y)
 		var rz = randf_range(marker_3d_1.global_position.z,marker_3d_2.global_position.z)
 		statis_blcoks.global_position = Vector3(rx,ry,rz)
+
+	if Globals.player_has_spice == true :
+		print("test works yay globals works hooray ayayyayayay")

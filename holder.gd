@@ -3,6 +3,7 @@ extends Node3D
 @onready var player_inrange :bool = false
 @onready var label_3d: Label3D = $Label3D
 @onready var player: CharacterBody3D = $"../Player"
+@onready var is_clamping : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,13 +16,17 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if player_inrange == true :
 		label_3d.visible = true
-		if Input.is_action_just_pressed("ui_accept"):
+		if Input.is_action_just_pressed("ui_accept") and not is_clamping:
+			is_clamping = true
 			animation_player.stop()
 			animation_player.play("holder_clamp")
 			await animation_player.animation_finished
 			animation_player.play_backwards("holder_clamp")
 			await get_tree().create_timer(3).timeout
 			animation_player.play("idle")
+			is_clamping = false
+			if Globals.score == 10 :
+				pass
 	if player_inrange == false:
 		label_3d.visible = false
 

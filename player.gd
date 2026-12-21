@@ -1,12 +1,15 @@
 extends CharacterBody3D
 @export var sensitivity = 100
 @onready var camera_pivot: Node3D = $camera_pivot
+@onready var animation_player: AnimationPlayer = $spice/AnimationPlayer
+@onready var player: CharacterBody3D = $"."
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	animation_player.play("idle")
 
 func _physics_process(delta: float) -> void:
 	
@@ -36,3 +39,10 @@ func _input(event):
 		rotation.y -= event.relative.x / sensitivity
 		print ("mouse works")
 		
+
+
+func _on_node_3d_picked_up() -> void:
+	Globals.player_has_spice = true 
+	var spice = player.get_node("spice")
+	await get_tree().create_timer(1).timeout
+	spice.visible = true

@@ -57,6 +57,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector3(2, 2, 2)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("spice_pickeup/RigidBody3D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_tmfft"]
 resource_name = "idle"
@@ -74,10 +86,26 @@ tracks/0/keys = {
 "values": [Vector3(2, 2, 2), Vector3(2.1, 2.1, 2.3), Vector3(2, 2, 2)]
 }
 
+[sub_resource type="Animation" id="Animation_rdy0y"]
+resource_name = "pick_up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("spice_pickeup/RigidBody3D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(2.378419, 2.378419),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(0, 0, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6fpky"]
 _data = {
 &"RESET": SubResource("Animation_6fpky"),
-&"idle": SubResource("Animation_tmfft")
+&"idle": SubResource("Animation_tmfft"),
+&"pick_up": SubResource("Animation_rdy0y")
 }
 
 [node name="Node3D" type="Node3D" unique_id=119645984]
@@ -118,6 +146,12 @@ shape = SubResource("BoxShape3D_bn0o6")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=9713300]
 libraries/ = SubResource("AnimationLibrary_6fpky")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1772923986]
+transform = Transform3D(1.8351179, 0, 0, 0, 2.0855608, 0, 0, 0, 2.5643854, 0.35733294, 2.1301217, -0.642246)
+visible = false
+billboard = 1
+text = "Press E to pickup the spice mound."
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
